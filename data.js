@@ -133,8 +133,18 @@ const EXERCISES = {
   },
 };
 
-// Vídeos padrão: ainda não escolhidos (dá para colar um link em cada exercício no app).
-const VIDEOS = {};
+// Vídeo padrão: só do Jeremy Ethier, e só os de técnica do próprio exercício (ou variação próxima, com nota).
+// Se a Fran colar outro link no app, o dela vale no lugar deste.
+const VIDEOS = {
+  smith_squat: 'gcNh17Ckjgg', machine_shoulder_press: 'QAQ64hK4Xxs', cable_pushdown: '3jxrjl4B8-U',
+  cable_curl: 'jjnJHhzZUUM', db_hammer_curl: 'jjnJHhzZUUM',
+};
+const VIDEO_NOTA = {
+  smith_squat: 'técnica do agachamento (ele mostra com barra livre; no Smith, pés um pouco à frente)',
+  machine_shoulder_press: 'erros do desenvolvimento (ele mostra com barra; os cuidados valem para a máquina)',
+  cable_pushdown: 'erros no treino de tríceps', cable_curl: 'erros da rosca bíceps', db_hammer_curl: 'erros da rosca bíceps (valem para a martelo)',
+};
+Object.entries(VIDEOS).forEach(([id, v]) => { EXERCISES[id].yt = 'https://www.youtube.com/watch?v=' + v; EXERCISES[id].ytAutor = 'Jeremy Ethier, em inglês' + (VIDEO_NOTA[id] ? ' · ' + VIDEO_NOTA[id] : ''); });
 
 const PROGRAM = {
   A: {
