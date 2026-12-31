@@ -274,12 +274,22 @@ function tickRest() {
   if (left <= -8) stopRest();
 }
 
+/* frases de motivação do aviso de fim de descanso */
+const FRASES = ['Bora!', 'Hora de fazer forte e com técnica.', 'Respira, concentra e vai!', 'Foco na execução, sem pressa.', 'Cada série conta.', 'Mais uma pra conta!', 'Controle na descida, força na subida.', 'Você aguenta mais do que pensa.', 'Bora, sem enrolar!', 'Técnica primeiro, carga depois.'];
+const sorteia = a => a[Math.floor(Math.random() * a.length)];
+function fraseMotiv(faltam, acabouEx, ultimo) {
+  if (ultimo) return sorteia(['Fechou o treino! 🔥', 'Treino concluído, mandou bem! 🔥', 'Missão cumprida! 🔥']);
+  if (acabouEx) return sorteia(['Bora pro próximo! 💪', 'Esse já foi. Próximo! 💪', 'Mais um riscado da lista! 💪']);
+  if (faltam === 1) return sorteia(['Só falta mais uma! 💪', 'Última! Capricha! 💪', 'Só mais uma, faz valer! 💪']);
+  if (faltam === 2) return sorteia(['Só faltam mais duas! 💪', 'Mais duas e acabou esse! 💪']);
+  return sorteia(FRASES);
+}
 /* aviso grande de fim do descanso (aparece também no modo silencioso) */
 function restDonePop(fim = Date.now(), ctx = null) {
   let el = $('#rest-pop');
   if (!el) { el = document.createElement('div'); el.id = 'rest-pop'; el.className = 'rest-pop'; el.setAttribute('role', 'alert'); document.body.appendChild(el); el.onclick = () => el.classList.remove('on'); }
   const nm = id => EXERCISES[id].name.split(' (')[0];
-  let ex = '', info = 'Hora da próxima série';
+  let ex = '', info = 'Hora da próxima série', frase = sorteia(FRASES);
   const a = S.active;
   if (a && ctx && a.w === ctx.w && PROGRAM[ctx.w].blocks[ctx.bi]) {
     const b = PROGRAM[ctx.w].blocks[ctx.bi], ids = b.superset ? b.items.map(x => x.ex) : [b.ex];
@@ -290,9 +300,10 @@ function restDonePop(fim = Date.now(), ctx = null) {
       const prox = exercisesOf(ctx.w).find(x => !exDone(ctx.w, x));
       const qt = `<b class="rp-qt">${feitas} de ${total} ${un} feitas ✓</b>`;
       info = qt + (prox ? `Próximo exercício: <b class="rp-prox">${nm(prox)}</b>` : 'Essa foi a última série do treino. Toque em Finalizar.');
-    } else info = `<b class="rp-qt">${feitas} de ${total} ${un} feitas</b>Próxima: ${b.superset ? 'rodada' : 'série'} ${Math.min(feitas + 1, total)}`;
+      frase = fraseMotiv(0, true, !prox);
+    } else { info = `<b class="rp-qt">${feitas} de ${total} ${un} feitas</b>Próxima: ${b.superset ? 'rodada' : 'série'} ${Math.min(feitas + 1, total)}`; frase = fraseMotiv(total - feitas, false, false); }
   } else if (a) { const id = exercisesOf(a.w).find(x => !exDone(a.w, x)); if (id) info = `Próximo: ${nm(id)}`; }
-  el.innerHTML = `<div class="rp-box"><div class="rp-ico">⏱</div><b>Descanso acabou!</b><em class="rp-hora">Acabou às ${new Date(fim).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}<br><i class="rp-passou"></i></em>${ex ? `<div class="rp-ex">${ex}</div>` : ''}<span>${info}</span><button class="rp-ok">OK</button></div>`;
+  el.innerHTML = `<div class="rp-box"><div class="rp-ico">⏱</div><b>Descanso acabou!</b><div class="rp-frase">${frase}</div><em class="rp-hora">Acabou às ${new Date(fim).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}<br><i class="rp-passou"></i></em>${ex ? `<div class="rp-ex">${ex}</div>` : ''}<span>${info}</span><button class="rp-ok">OK</button></div>`;
   el.classList.add('on');
   // tempo que já passou desde o fim, contando ao vivo até tocar em OK
   const passou = () => { const s = Math.max(0, Math.floor((Date.now() - fim) / 1000)); const p = el.querySelector('.rp-passou'); if (p) p.textContent = `há ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
