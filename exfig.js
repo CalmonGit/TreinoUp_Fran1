@@ -6,7 +6,7 @@
    Se existir img/ex/<id>.webp (foto da própria execução), ela entra no lugar: basta pôr o id em EX_IMG.
    ===================================================================== */
 
-const EX_IMG = new Set(['db_hammer_curl','cable_curl','cable_pushdown','db_front_raise','machine_shoulder_press','machine_row','close_grip_pulldown','standing_calf_raise','weighted_glute_bridge','seated_leg_extension','db_lunge','horizontal_leg_press','smith_squat','db_step_up','lying_leg_curl','cable_glute_kickback','cable_hip_abduction','db_romanian_deadlift','bulgarian_split_squat']);
+const EX_IMG = new Set(['db_hammer_curl','cable_curl','cable_pushdown','db_front_raise','machine_shoulder_press','machine_row','close_grip_pulldown','standing_calf_raise','weighted_glute_bridge','seated_leg_extension','db_lunge','horizontal_leg_press','smith_squat','db_step_up','lying_leg_curl','cable_glute_kickback','cable_hip_abduction','db_romanian_deadlift','bulgarian_split_squat','machine_hip_abduction']);
 const EX_V = 1; // muda quando alguma imagem é trocada
 const exImg = id => EX_IMG.has(id) ? id : null;
 
