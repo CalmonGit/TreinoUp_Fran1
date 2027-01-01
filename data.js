@@ -144,14 +144,14 @@ const RESERVA = {
   machine_hip_abduction: 'e2gmqTG1OgQ', bulgarian_split_squat: 'IGf9fR4Y7Iw', db_romanian_deadlift: 'u1E3_u2gJYE',
   cable_glute_kickback: 'JdHbXlggr6Q', lying_leg_curl: '2-ULaRrQa7c', horizontal_leg_press: 'nY8UsiAqwds',
   db_lunge: 'Umzor-_g-tQ', seated_leg_extension: 'el3oHblB5DM', weighted_glute_bridge: 'ptK0azwOXwM',
-  standing_calf_raise: '824pMjvGXgc', close_grip_pulldown: 'pJM_rHhluK8', machine_row: 'QyvIEdEHzHc',
+  standing_calf_raise: '824pMjvGXgc', close_grip_pulldown: 'MNUxv5ewhFg', machine_row: 'QyvIEdEHzHc',
   db_front_raise: 'NxSuojHZa8k', cable_hip_abduction: 'k2iqam5frAc', db_step_up: 'dfrIi2nYNy4',
 };
 const RESERVA_AUTOR = {
   bulgarian_split_squat: 'Leandro Twin · ele mostra com barra; com halteres a técnica é a mesma',
   db_romanian_deadlift: 'Leandro Twin · ele mostra com barra; com halteres a técnica é a mesma',
   weighted_glute_bridge: 'Leandro Twin · ele mostra com as costas no banco (hip thrust); no chão a técnica é a mesma',
-  close_grip_pulldown: 'Leandro Twin · ele mostra com a barra; com o triângulo a técnica é a mesma',
+  close_grip_pulldown: 'Alfredo Neto · puxada alta com triângulo',
   cable_hip_abduction: 'João Franken, professor de biomecânica',
   db_step_up: 'André Albuquerque, professor de biomecânica · dicas para puxar o glúteo na subida no banco',
 };
